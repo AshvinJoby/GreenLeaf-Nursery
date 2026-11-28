@@ -8,4 +8,28 @@ public class Supplier {
         this.name = name;
         this.phoneNo = phoneNo;
     }
+
+    public int getSupplierId() {
+        return supplierId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public long getPhoneNo() {
+        return phoneNo;
+    }
+
+    public void setSupplierId(int supplierId) {
+        this.supplierId = supplierId;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPhoneNo(long phoneNo) {
+        this.phoneNo = phoneNo;
+    }
 }

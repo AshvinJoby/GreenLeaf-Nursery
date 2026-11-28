@@ -12,12 +12,12 @@ public class Bill {
 
     public void processBill(){
         double subtotal = 0;
-        ArrayList<OrderItem> orderItems = order.itemList;
+        ArrayList<OrderItem> orderItems = order.getItemList();
 
         for (OrderItem item : orderItems) {
-            Plant plant = item.plant;
-            double itemPrice = plant.pricePerUnit * plant.stockQty;
-            subtotal += itemPrice * plant.category.discount;
+            Plant plant = item.getPlant();
+            double itemPrice = plant.getPricePerUnit() * plant.getStockQty();
+            subtotal += itemPrice * plant.getCategory().getDiscount();
         }
 
         // order discount if subtotal is more than 1,000
@@ -26,16 +26,36 @@ public class Bill {
         }
 
         // customer discount
-        billingPrice = subtotal * (1.0 - order.customer.getDiscount());
+        billingPrice = subtotal * (1.0 - order.getCustomer().getDiscount());
 
         // GST
         billingPrice *= 1.05;
 
         // payment processing fee
-        billingPrice *= (1.0 + paymentMode.processing_fee_percent);
+        billingPrice *= (1.0 + paymentMode.getProcessing_fee_percent());
+    }
+
+    public Order getOrder() {
+        return order;
+    }
+
+    public PaymentMode getPaymentMode() {
+        return paymentMode;
     }
 
     public double getBillingPrice() {
         return billingPrice;
+    }
+
+    public void setOrder(Order order) {
+        this.order = order;
+    }
+
+    public void setPaymentMode(PaymentMode paymentMode) {
+        this.paymentMode = paymentMode;
+    }
+
+    public void setBillingPrice(double billingPrice) {
+        this.billingPrice = billingPrice;
     }
 }

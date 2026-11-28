@@ -17,7 +17,35 @@ public class Customer {
         }
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public long getPhoneNo() {
+        return phoneNo;
+    }
+
+    public String getMembershipType() {
+        return membershipType;
+    }
+
     public double getDiscount() {
         return discount;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPhoneNo(long phoneNo) {
+        this.phoneNo = phoneNo;
+    }
+
+    public void setMembershipType(String membershipType) {
+        this.membershipType = membershipType;
+    }
+
+    public void setDiscount(double discount) {
+        this.discount = discount;
     }
 }
