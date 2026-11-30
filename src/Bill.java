@@ -10,14 +10,14 @@ public class Bill {
         this.paymentMode = paymentMode;
     }
 
-    public void processBill(){
+    public double processBill(){
         double subtotal = 0;
         ArrayList<OrderItem> orderItems = order.getItemList();
 
         for (OrderItem item : orderItems) {
             Plant plant = item.getPlant();
-            double itemPrice = plant.getPricePerUnit() * plant.getStockQty();
-            subtotal += itemPrice * plant.getCategory().getDiscount();
+            double itemPrice = plant.getPricePerUnit() * item.getQuantity();
+            subtotal += itemPrice * (1.0 - plant.getCategory().getDiscount());
         }
 
         // order discount if subtotal is more than 1,000
@@ -33,6 +33,8 @@ public class Bill {
 
         // payment processing fee
         billingPrice *= (1.0 + paymentMode.getProcessing_fee_percent());
+
+        return billingPrice;
     }
 
     public Order getOrder() {
